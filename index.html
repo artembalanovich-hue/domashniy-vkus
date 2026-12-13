@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Домашний вкус — домашние блюда в Усть-Илимске</title>
+  <meta name="description" content="Домашние блюда и полуфабрикаты в Усть-Илимске. Готовим небольшими партиями из натуральных ингредиентов.">
+  <style>
+    :root {
+      --brown: #70452f;
+      --orange: #bd704a;
+      --cream: #fffaf4;
+      --text: #302820;
+      --muted: #74695f;
+      --line: #eadfd3;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(1080px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      color: var(--brown);
+      font-size: 23px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 15px;
+    }
+
+    nav a:hover { color: var(--orange); }
+
+    .hero {
+      padding: 82px 0;
+      text-align: center;
+      background: linear-gradient(135deg, #f6e5d4, #fffaf4 72%);
+    }
+
+    .hero h1 {
+      max-width: 760px;
+      margin: 0 auto 18px;
+      color: var(--brown);
+      font-size: clamp(36px, 7vw, 60px);
+      line-height: 1.1;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 19px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 13px 22px;
+      border: 2px solid var(--brown);
+      border-radius: 8px;
+      background: var(--brown);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .button.secondary {
+      background: transparent;
+      color: var(--brown);
+    }
+
+    section { padding: 58px 0; }
+
+    h2 {
+      margin: 0 0 28px;
+      color: var(--brown);
+      font-size: clamp(28px, 5vw, 38px);
+      text-align: center;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .category {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .category h3 {
+      margin: 0 0 14px;
+      color: var(--brown);
+      font-size: 21px;
+    }
+
+    .item {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f1eae3;
+    }
+
+    .item:last-child { border-bottom: 0; }
+
+    .price {
+      flex-shrink: 0;
+      color: var(--brown);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .about {
+      background: #f5eadf;
+    }
+
+    .about p {
+      max-width: 760px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 18px;
+      text-align: center;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .step {
+      padding: 22px;
+      border-radius: 12px;
+      background: #fff;
+      text-align: center;
+    }
+
+    .step strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--orange);
+      font-size: 20px;
+    }
+
+    .contact-box {
+      max-width: 650px;
+      margin: 0 auto;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      text-align: center;
+    }
+
+    .phone {
+      color: var(--brown);
+      font-size: 27px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    footer {
+      padding: 22px 0;
+      background: var(--brown);
+      color: #fff;
+      text-align: center;
+    }
+
+    @media (max-width: 700px) {
+      .topbar {
+        padding: 16px 0;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      nav { gap: 12px 18px; }
+
+      .hero { padding: 60px 0; }
+
+      .menu-grid, .steps { grid-template-columns: 1fr; }
+
+      section { padding: 42px 0; }
+    }
+
+    @media (max-width: 420px) {
+      .item { font-size: 14px; }
+      .price { font-size: 14px; }
+      .category { padding: 17px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container topbar">
+      <a class="brand" href="#">Домашний вкус</a>
+      <nav aria-label="Основная навигация">
+        <a href="#menu">Меню</a>
+        <a href="#about">О нас</a>
+        <a href="#order">Как заказать</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Домашний вкус</h1>
+        <p>Готовим с заботой, из натуральных ингредиентов и небольшими партиями. Домашние блюда и полуфабрикаты в Усть-Илимске.</p>
+        <div class="buttons">
+          <a class="button" href="#menu">Посмотреть меню</a>
+          <a class="button secondary" href="tel:+79086540290">Заказать</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="container">
+        <h2>Меню и цены</h2>
+        <div class="menu-grid">
+
+          <article class="category">
+            <h3>Пельмени и вареники</h3>
+            <div class="item"><span>Пельмени: свинина и говядина</span><span class="price">700 ₽/кг</span></div>
+            <div class="item"><span>Пельмени куриные</span><span class="price">700 ₽/кг</span></div>
+            <div class="item"><span>Вареники с картошкой и луком</span><span class="price">400 ₽/кг</span></div>
+            <div class="item"><span>Вареники с творогом</span><span class="price">670 ₽/кг</span></div>
+          </article>
+
+          <article class="category">
+            <h3>Горячие блюда и полуфабрикаты</h3>
+            <div class="item"><span>Хинкали</span><span class="price">750 ₽/кг</span></div>
+            <div class="item"><span>Котлеты куриные</span><span class="price">750 ₽/кг</span></div>
+            <div class="item"><span>Котлеты: свинина и говядина</span><span class="price">750 ₽/кг</span></div>
+            <div class="item"><span>Тефтели</span><span class="price">750 ₽/кг</span></div>
+            <div class="item"><span>Фрикадельки</span><span class="price">700 ₽/кг</span></div>
+            <div class="item"><span>Перцы фаршированные</span><span class="price">600 ₽/кг</span></div>
+            <div class="item"><span>Голубцы</span><span class="price">700 ₽/кг</span></div>
+            <div class="item"><span>Куры гриль</span><span class="price">750 ₽/кг</span></div>
+          </article>
+
+          <article class="category">
+            <h3>Выпечка и блины</h3>
+            <div class="item"><span>Блинчики с творогом</span><span class="price">700 ₽/кг</span></div>
+            <div class="item"><span>Блинчики с мясом</span><span class="price">700 ₽/кг</span></div>
+            <div class="item"><span>Пирожки с картошкой и сосиской</span><span class="price">50 ₽/шт.</span></div>
+            <div class="item"><span>Пирожки с капустой</span><span class="price">50 ₽/шт.</span></div>
+            <div class="item"><span>Пирожки с яйцом, рисом и луком</span><span class="price">50 ₽/шт.</span></div>
+            <div class="item"><span>Чебуреки</span><span class="price">100 ₽/шт.</span></div>
+            <div class="item"><span>Пицца, 30 см</span><span class="price">650 ₽</span></div>
+          </article>
+
+          <article class="category">
+            <h3>Другое</h3>
+            <div class="item"><span>Грудинка солёная</span><span class="price">800 ₽/кг</span></div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container">
+        <h2>О нас</h2>
+        <p>«Домашний вкус» — домашние блюда, приготовленные небольшими партиями. Мы уделяем внимание качеству продуктов и готовим с заботой, чтобы на Вашем столе была вкусная и сытная еда.</p>
+      </div>
+    </section>
+
+    <section id="order">
+      <div class="container">
+        <h2>Как заказать</h2>
+        <div class="steps">
+          <div class="step"><strong>1. Выберите</strong>Посмотрите меню и решите, что хотите заказать.</div>
+          <div class="step"><strong>2. Позвоните</strong>Позвоните нам и сообщите, какие блюда Вам нужны.</div>
+          <div class="step"><strong>3. Согласуйте</strong>По телефону договоримся о времени и адресе.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="contacts">
+      <div class="container">
+        <h2>Контакты</h2>
+        <div class="contact-box">
+          <p>Усть-Илимск</p>
+          <p><a class="phone" href="tel:+79086540290">8 (908) 654-02-90</a></p>
+          <p>График и детали доставки уточняйте по телефону.</p>
+          <a class="button" href="tel:+79086540290">Позвонить и заказать</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">Домашний вкус · Усть-Илимск</div>
+  </footer>
+
+</body>
+</html>
+	
