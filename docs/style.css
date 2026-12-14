@@ -194,6 +194,19 @@ h2::after {
   background: var(--rust);
 }
 
+.price-updated {
+  width: fit-content;
+  margin: -20px auto 30px;
+  padding: 8px 14px;
+  border: 1px solid rgba(116, 134, 106, 0.24);
+  border-radius: 999px;
+  background: rgba(116, 134, 106, 0.09);
+  color: #53654b;
+  font-size: 14px;
+  font-weight: 650;
+  text-align: center;
+}
+
 .menu-gallery {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
@@ -278,6 +291,32 @@ h2::after {
   color: #685e53;
   font-size: 18px;
   line-height: 1.8;
+}
+
+.review-note {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px;
+  border: 1px solid rgba(113, 62, 41, 0.12);
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: 0 8px 24px rgba(72, 49, 35, 0.05);
+  text-align: center;
+}
+
+.review-note p {
+  margin: 0 auto 16px;
+  color: #685e53;
+  font-size: 17px;
+}
+
+.review-note a:not(.button) {
+  color: var(--rust);
+  font-weight: 650;
+}
+
+.review-note .button {
+  margin-top: 6px;
 }
 
 .steps {
