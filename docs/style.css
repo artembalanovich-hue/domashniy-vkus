@@ -8,11 +8,15 @@
   --sage: #74866a;
 }
 
+* { box-sizing: border-box; }
+
 html {
+  scroll-behavior: smooth;
   scroll-padding-top: 88px;
 }
 
 body {
+  margin: 0;
   background:
     radial-gradient(circle at 12% 18%, rgba(166, 79, 50, 0.035), transparent 22rem),
     var(--cream);
