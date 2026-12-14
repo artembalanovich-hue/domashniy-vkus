@@ -125,6 +125,35 @@
       gap: 20px;
     }
 
+    .menu-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin: 0 0 24px;
+    }
+
+    .menu-photo {
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .menu-photo img {
+      display: block;
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .menu-photo figcaption {
+      padding: 10px 12px;
+      color: var(--brown);
+      font-weight: 700;
+      text-align: center;
+    }
+
     .category {
       padding: 22px;
       border: 1px solid var(--line);
@@ -222,7 +251,7 @@
 
       .hero { padding: 60px 0; }
 
-      .menu-grid, .steps { grid-template-columns: 1fr; }
+      .menu-grid, .menu-gallery, .steps { grid-template-columns: 1fr; }
 
       section { padding: 42px 0; }
     }
@@ -263,6 +292,15 @@
     <section id="menu">
       <div class="container">
         <h2>Меню и цены</h2>
+        <div class="menu-gallery" aria-label="Фото блюд">
+          <figure class="menu-photo"><img src="photos/5719D127-B250-4F54-9390-2388DC295D78.webp" alt="Пельмени" loading="lazy"><figcaption>Пельмени</figcaption></figure>
+          <figure class="menu-photo"><img src="photos/39965DCB-D02F-42E3-8D6A-41A2A6938599.webp" alt="Голубцы" loading="lazy"><figcaption>Голубцы</figcaption></figure>
+          <figure class="menu-photo"><img src="photos/38491857-50C8-427A-B9B2-CD3A51F106EC.webp" alt="Перцы фаршированные" loading="lazy"><figcaption>Перцы фаршированные</figcaption></figure>
+          <figure class="menu-photo"><img src="photos/C0BDA84A-BA14-4AB8-803A-8D4B77F934DB.webp" alt="Котлеты" loading="lazy"><figcaption>Котлеты</figcaption></figure>
+          <figure class="menu-photo"><img src="photos/52DB88DF-B244-46CE-A00F-67FBFD0A27BF.webp" alt="Блинчики" loading="lazy"><figcaption>Блинчики</figcaption></figure>
+          <figure class="menu-photo"><img src="photos/5641037A-5C37-462B-867B-0BE4448AE7F7.webp" alt="Пирожки" loading="lazy"><figcaption>Пирожки</figcaption></figure>
+          <figure class="menu-photo"><img src="photos/CDE62654-30AC-4981-B043-48537BA6EDBC.webp" alt="Пельмени и вареники" loading="lazy"><figcaption>Пельмени и вареники</figcaption></figure>
+        </div>
         <div class="menu-grid">
 
           <article class="category">
