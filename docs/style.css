@@ -360,6 +360,11 @@ h2::after {
   box-shadow: 0 18px 50px rgba(72, 49, 35, 0.09);
 }
 
+.contact-actions {
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
 .phone {
   display: inline-block;
   font-family: Georgia, "Times New Roman", serif;
