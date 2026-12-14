@@ -131,10 +131,25 @@
     <section id="reviews">
       <div class="container">
         <h2>Отзывы клиентов</h2>
-        <div class="review-note">
-          <p>Пока здесь нет опубликованных отзывов. Мы размещаем мнения только с согласия клиентов.</p>
-          <p>Уже заказывали? Будем рады вашему впечатлению. Фотографии блюд можно посмотреть в <a href="#menu">меню</a>.</p>
-          <a class="button" href="tel:+79086540290">Позвонить и поделиться отзывом</a>
+        <div class="review-layout">
+          <div class="review-list" aria-live="polite">
+            <p class="review-status" id="reviews-status">Загружаем отзывы…</p>
+            <div class="review-items" id="review-items"></div>
+          </div>
+          <form class="review-form" id="review-form">
+            <h3>Оставить отзыв</h3>
+            <p>Отзыв появится на сайте сразу после отправки.</p>
+            <label for="review-name">Ваше имя</label>
+            <input id="review-name" name="name" type="text" minlength="2" maxlength="60" autocomplete="name" required>
+            <label for="review-text">Ваш отзыв</label>
+            <textarea id="review-text" name="review" rows="5" minlength="10" maxlength="1000" required></textarea>
+            <label class="review-honeypot" aria-hidden="true">Не заполняйте это поле
+              <input name="website" type="text" tabindex="-1" autocomplete="off">
+            </label>
+            <p class="review-consent">Отправляя отзыв, вы соглашаетесь на его публикацию на сайте.</p>
+            <button class="button" type="submit">Опубликовать отзыв</button>
+            <p class="review-status" id="review-form-status" role="status"></p>
+          </form>
         </div>
       </div>
     </section>
@@ -170,6 +185,8 @@
     <div class="container">Домашний вкус · Усть-Илимск</div>
   </footer>
 
+  <script src="reviews-config.js"></script>
+  <script src="reviews.js"></script>
 </body>
 </html>
 	

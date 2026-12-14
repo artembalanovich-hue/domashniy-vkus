@@ -302,30 +302,118 @@ h2::after {
   line-height: 1.8;
 }
 
-.review-note {
-  max-width: 760px;
-  margin: 0 auto;
+.review-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.review-list,
+.review-form {
   padding: 32px;
   border: 1px solid rgba(113, 62, 41, 0.12);
   border-radius: 18px;
   background: var(--paper);
   box-shadow: 0 8px 24px rgba(72, 49, 35, 0.05);
-  text-align: center;
 }
 
-.review-note p {
-  margin: 0 auto 16px;
+.review-list {
+  min-height: 180px;
+}
+
+.review-list h3,
+.review-form h3 {
+  margin: 0 0 18px;
+  color: var(--brown);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+}
+
+.review-form > p {
+  margin: 0 0 18px;
   color: #685e53;
-  font-size: 17px;
 }
 
-.review-note a:not(.button) {
-  color: var(--rust);
+.review-card + .review-card {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.review-card h4 {
+  margin: 0 0 6px;
+  color: var(--brown);
+}
+
+.review-card time {
+  color: #756a5f;
+  font-size: 13px;
+}
+
+.review-card p {
+  margin: 10px 0 0;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.review-form label:not(.review-honeypot) {
+  display: block;
+  margin: 14px 0 6px;
+  color: var(--brown);
   font-weight: 650;
 }
 
-.review-note .button {
-  margin-top: 6px;
+.review-form input,
+.review-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+.review-form textarea {
+  resize: vertical;
+}
+
+.review-form input:focus,
+.review-form textarea:focus {
+  outline: 3px solid rgba(166, 79, 50, 0.2);
+  border-color: var(--rust);
+}
+
+.review-form .review-consent,
+.review-status {
+  margin: 14px 0;
+  color: #756a5f;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.review-honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.review-form button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.review-status:empty {
+  display: none;
+}
+
+.review-status.is-error {
+  color: #a12e21;
 }
 
 .steps {
@@ -461,7 +549,8 @@ footer {
   }
 
   .menu-grid,
-  .steps {
+  .steps,
+  .review-layout {
     grid-template-columns: 1fr;
   }
 
@@ -480,6 +569,11 @@ footer {
 
   .contact-box {
     padding: 28px 18px;
+  }
+
+  .review-list,
+  .review-form {
+    padding: 24px 18px;
   }
 
   .phone {
