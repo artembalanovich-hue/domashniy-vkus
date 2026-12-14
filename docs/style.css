@@ -152,22 +152,31 @@ nav a:hover::after {
   justify-content: center;
   padding: 13px 24px;
   border: 1px solid var(--brown);
-  border-radius: 999px;
+  border-radius: 10px;
   background: var(--brown);
-  box-shadow: 0 10px 24px rgba(113, 62, 41, 0.14);
-  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 180ms ease;
 }
 
 .button:hover {
-  transform: translateY(-2px);
   background: #5d3323;
-  box-shadow: 0 14px 28px rgba(113, 62, 41, 0.2);
 }
 
 .button.secondary {
-  background: rgba(255, 253, 249, 0.75);
+  background: var(--paper);
+  color: var(--brown);
   box-shadow: none;
-  backdrop-filter: blur(8px);
+}
+
+.button.secondary:hover {
+  background: #f2eadf;
+}
+
+.button:focus-visible {
+  outline: 3px solid rgba(166, 79, 50, 0.5);
+  outline-offset: 3px;
 }
 
 section {
